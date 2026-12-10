@@ -3,6 +3,23 @@
 // =========================================================
 document.getElementById('year').textContent = new Date().getFullYear();
 
+const themeToggle = document.getElementById('themeToggle');
+const page = document.documentElement;
+themeToggle.setAttribute('aria-pressed', String(page.dataset.theme === 'light'));
+themeToggle.hidden = false;
+
+themeToggle.addEventListener('click', () => {
+  const theme = page.dataset.theme === 'light' ? 'dark' : 'light';
+  page.dataset.theme = theme;
+  themeToggle.setAttribute('aria-pressed', String(theme === 'light'));
+
+  try {
+    localStorage.setItem('portfolio-theme', theme);
+  } catch {
+    // A troca continua funcionando enquanto a página estiver aberta.
+  }
+});
+
 // =========================================================
 // Navbar: sombra ao rolar + menu mobile
 // =========================================================
@@ -46,56 +63,3 @@ if (reduceMotion) {
 
   revealEls.forEach((el) => observer.observe(el));
 }
-
-// =========================================================
-// Typewriter no editor de código do hero
-// =========================================================
-const codeLines = [
-  'const evelyn = {',
-  '  cargo: "Engenheira de Software",',
-  '  foco: ["React", "Next.js", "TypeScript"],',
-  '  local: "Fortaleza, CE",',
-  '  disponivel: true,',
-  '};',
-];
-
-const typedCodeEl = document.getElementById('typedCode');
-const caretEl = document.getElementById('caret');
-
-function typeCode() {
-  if (reduceMotion) {
-    typedCodeEl.textContent = codeLines.join('\n');
-    return;
-  }
-
-  let lineIndex = 0;
-  let charIndex = 0;
-  let output = '';
-
-  function step() {
-    if (lineIndex >= codeLines.length) {
-      caretEl.style.animation = 'blink 1s step-end infinite';
-      return;
-    }
-
-    const currentLine = codeLines[lineIndex];
-
-    if (charIndex < currentLine.length) {
-      output += currentLine[charIndex];
-      typedCodeEl.textContent = output;
-      charIndex++;
-      setTimeout(step, 18 + Math.random() * 22);
-    } else {
-      output += '\n';
-      typedCodeEl.textContent = output;
-      lineIndex++;
-      charIndex = 0;
-      setTimeout(step, 120);
-    }
-  }
-
-  step();
-}
-
-// Começa a digitação quando o hero entra em vista (ou de imediato, já que fica acima da dobra)
-typeCode();
