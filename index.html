@@ -1,10 +1,18 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evelyn Sena · Engenheira de Software</title>
-<meta name="description" content="Evelyn Sena — Engenheira de Software, desenvolvedora Front-end/Full Stack especializada em React, Next.js e TypeScript.">
+<script>
+  try {
+    const theme = localStorage.getItem('portfolio-theme');
+    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+  } catch {
+    // A página continua com o tema padrão quando o armazenamento está indisponível.
+  }
+</script>
+<title>Evelyn Sena · Desenvolvedora Full Stack Pleno</title>
+<meta name="description" content="Evelyn Sena, engenheira de software e desenvolvedora Full Stack Pleno em Fortaleza. React, Next.js, TypeScript, React Native e Node.js.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,9 +31,18 @@
     <a href="#formacao">Formação</a>
     <a href="#contato" class="nav-cta">Contato</a>
   </nav>
-  <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Tema claro" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/>
+      </svg>
+      <span>Tema claro</span>
+    </button>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
 
 <main id="top">
@@ -34,35 +51,33 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-text">
-        <p class="eyebrow reveal">Software Engineer - Desenvolvedora Full Stack</p>
+        <p class="eyebrow reveal">Engenheira de Software · Desenvolvedora Full Stack Pleno</p>
         <h1 class="hero-title reveal">
           <span class="tag">&lt;</span>Evelyn Sena<span class="tag">/&gt;</span>
         </h1>
         <p class="hero-sub reveal">
-          Construo interfaces detalhadas e responsivas, entendendo a regra de negócio
-          por trás de cada funcionalidade antes de propor uma solução.
+          Desenvolvo aplicações web e mobile com React, Next.js, TypeScript e React Native,
+          da definição dos requisitos à manutenção em produção.
         </p>
         <div class="hero-actions reveal">
           <a href="#experiencia" class="btn btn-primary">Ver experiência</a>
-          <a href="#contato" class="btn btn-ghost">Falar comigo</a>
         </div>
         <p class="hero-location reveal">
           <span class="dot-live" aria-hidden="true"></span>
-          Fortaleza, CE — disponível para novos projetos
+          Fortaleza, CE
         </p>
       </div>
 
       <div class="hero-visual reveal">
-        <div class="editor">
-          <div class="editor-bar">
-            <span class="editor-dot editor-dot--r"></span>
-            <span class="editor-dot editor-dot--y"></span>
-            <span class="editor-dot editor-dot--g"></span>
-            <span class="editor-filename">evelyn.ts</span>
-          </div>
-          <pre class="editor-body"><code id="typedCode"></code><span class="caret" id="caret"></span></pre>
-        </div>
-        <div class="editor-glow" aria-hidden="true"></div>
+        <section class="hero-stack" aria-labelledby="hero-stack-title">
+          <h2 id="hero-stack-title">Tecnologias que uso atualmente</h2>
+          <ul class="tag-list">
+            <li class="tag-pill">JavaScript</li>
+            <li class="tag-pill">TypeScript</li>
+            <li class="tag-pill">Python</li>
+          </ul>
+        </section>
+        <div class="hero-stack-glow" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -71,18 +86,17 @@
   <section id="sobre" class="section">
     <div class="section-inner">
       <p class="section-eyebrow reveal">Sobre</p>
-      <h2 class="section-title reveal">Front-end com atenção real à experiência de quem usa</h2>
+      <h2 class="section-title reveal">Desenvolvimento web e mobile de ponta a ponta</h2>
       <p class="section-lead reveal">
-        Desenvolvedora Front-end com experiência prática em React e Next.js, TypeScript
-        e integração com APIs REST. Atualmente atuo como Desenvolvedora Full Stack na
-        <strong> Woman Trip</strong>, construindo interfaces com React, Next.js, TypeScript,
-        Tailwind CSS e Supabase. Tenho vivência com testes automatizados
-        (React Testing Library, Jest, Playwright) e trabalho em ambiente ágil (Scrum).
+        Sou engenheira de software e atuo como Desenvolvedora Full Stack Pleno na
+        <strong>Woman Trip</strong>. Trabalho com React, Next.js, TypeScript, Tailwind CSS,
+        Node.js e Supabase para evoluir o e-commerce e manter o sistema em produção.
       </p>
       <p class="section-lead reveal">
-        Busco atuar em projetos com interfaces detalhadas, responsivas e com atenção real
-        à experiência do usuário — entendendo as regras de negócio por trás de cada
-        funcionalidade antes de propor uma solução.
+        Minha atuação inclui a migração do e-commerce para Android e iOS, a integração
+        de pagamentos com Asaas e a adequação do sistema a requisitos tributários.
+        Faço revisão em pares e uso React Testing Library, Jest e Playwright para
+        validar as mudanças antes de cada deploy.
       </p>
     </div>
   </section>
@@ -99,43 +113,54 @@
             <span class="timeline-status timeline-status--current">Atual</span>
           </div>
           <div class="timeline-card">
-            <h3>Desenvolvedora Full Stack</h3>
-            <p class="timeline-org">Woman Trip</p>
+            <h3>Desenvolvedora Full Stack Pleno</h3>
+            <p class="timeline-org">Woman Trip · Agosto de 2026 – atual</p>
             <ul>
-              <li>Desenvolvimento de interfaces web com React, Next.js e TypeScript, com foco em responsividade e experiência do usuário.</li>
-              <li>Estilização de componentes com Tailwind CSS, priorizando consistência visual e performance.</li>
-              <li>Integração de front-end com Supabase e APIs REST para consumo e persistência de dados.</li>
-              <li>Participação em todo o ciclo de desenvolvimento, do entendimento de regras de negócio à entrega da funcionalidade.</li>
+              <li>Manutenção do e-commerce, correção de bugs e entrega de funcionalidades com React, Next.js, TypeScript, Tailwind CSS, Node.js e Supabase.</li>
+              <li>Adequação do sistema a requisitos tributários, migração do e-commerce para Android e iOS e integração de pagamentos com Asaas.</li>
+              <li>Revisão em pares e testes automatizados antes de cada deploy, em ambiente Scrum.</li>
             </ul>
           </div>
         </li>
 
         <li class="timeline-item reveal">
           <div class="timeline-marker">
-            <span class="timeline-status">Estágio</span>
+            <span class="timeline-status">Júnior</span>
           </div>
           <div class="timeline-card">
-            <h3>Desenvolvimento Frontend</h3>
-            <p class="timeline-org">Núcleo de Reengenharia e Desenvolvimento de Software — UFC</p>
+            <h3>Desenvolvedora Full Stack Júnior</h3>
+            <p class="timeline-org">Núcleo de Reengenharia e Desenvolvimento de Software · UFC · Agosto de 2024 – fevereiro de 2026</p>
             <ul>
-              <li>Desenvolvimento e manutenção de funcionalidades front-end, com testes e validação antes do deploy em produção.</li>
-              <li>Atuação em ambiente ágil (Scrum), com participação ativa em cerimônias e planejamento de sprints.</li>
-              <li>Documentação técnica de funcionalidades, fluxos e processos do sistema.</li>
-              <li>Comunicação direta com stakeholders para alinhamento de requisitos de negócio.</li>
+              <li>Migração de telas legadas para componentes reutilizáveis e tipados, com renderização no servidor em páginas de maior acesso.</li>
+              <li>Testes antes de cada deploy, documentação técnica e alinhamento de requisitos com stakeholders em ambiente Scrum.</li>
             </ul>
           </div>
         </li>
 
         <li class="timeline-item reveal">
           <div class="timeline-marker">
-            <span class="timeline-status">Estágio</span>
+            <span class="timeline-status">Júnior</span>
           </div>
           <div class="timeline-card">
-            <h3>Desenvolvimento Fullstack</h3>
-            <p class="timeline-org">Tijuca Alimentos</p>
+            <h3>Desenvolvedora Backend Júnior</h3>
+            <p class="timeline-org">Laboratório de Pesquisa e Desenvolvimento para Usabilidade · UFC · Março de 2025 – junho de 2025</p>
             <ul>
-              <li>Desenvolvimento e manutenção de funcionalidades usando React e Node.js em sistemas de produção.</li>
-              <li>Escrita e otimização de consultas SQL para integração com bancos de dados relacionais.</li>
+              <li>Desenvolvimento de APIs REST para cadastro e consulta, com validação de entrada e tratamento padronizado de erros.</li>
+              <li>Desenvolvimento de um sistema automatizado de agendamento com Python e FastAPI, que enviava aos alunos os agendamentos de consultas com a psicóloga do campus.</li>
+              <li>Modelagem de tabelas e índices no MySQL para melhorar o desempenho das consultas.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="timeline-item reveal">
+          <div class="timeline-marker">
+            <span class="timeline-status">Júnior</span>
+          </div>
+          <div class="timeline-card">
+            <h3>Desenvolvedora Full Stack Júnior</h3>
+            <p class="timeline-org">Tijuca Alimentos · Fevereiro de 2023 – novembro de 2023</p>
+            <ul>
+              <li>Criação de telas de acompanhamento de dados com APIs REST e otimização das consultas de um relatório.</li>
               <li>Correção de bugs e entrega de melhorias em ciclos ágeis, com controle de versão via Git.</li>
             </ul>
           </div>
@@ -155,7 +180,8 @@
           <h3>Front-end</h3>
           <div class="tag-list">
             <span class="tag-pill">React</span>
-            <span class="tag-pill">Next.js</span>
+            <span class="tag-pill">Next.js (SSR, SSG, App Router)</span>
+            <span class="tag-pill">React Native</span>
             <span class="tag-pill">TypeScript</span>
             <span class="tag-pill">JavaScript (ES6+)</span>
             <span class="tag-pill">HTML</span>
@@ -169,6 +195,7 @@
           <h3>Testes</h3>
           <div class="tag-list">
             <span class="tag-pill">React Testing Library</span>
+            <span class="tag-pill">Jest</span>
             <span class="tag-pill">Playwright</span>
             <span class="tag-pill">BDD / TDD</span>
           </div>
@@ -178,9 +205,12 @@
           <h3>Backend &amp; Dados</h3>
           <div class="tag-list">
             <span class="tag-pill">Node.js</span>
+            <span class="tag-pill">Python</span>
+            <span class="tag-pill">FastAPI</span>
             <span class="tag-pill">Java (Spring Boot)</span>
             <span class="tag-pill">SQL</span>
             <span class="tag-pill">MySQL</span>
+            <span class="tag-pill">PostgreSQL</span>
             <span class="tag-pill">Supabase</span>
           </div>
         </div>
@@ -188,7 +218,7 @@
         <div class="skill-group reveal">
           <h3>Ferramentas &amp; Metodologias</h3>
           <div class="tag-list">
-            <span class="tag-pill">Git</span>
+            <span class="tag-pill">Git (GitFlow)</span>
             <span class="tag-pill">GitHub</span>
             <span class="tag-pill">Docker</span>
             <span class="tag-pill">Jira</span>
@@ -218,6 +248,20 @@
         </div>
       </div>
 
+      <section aria-labelledby="contribuicoes-titulo">
+        <h3 id="contribuicoes-titulo" class="contribuicoes-title reveal">Contribuições Acadêmicas</h3>
+        <div class="edu-grid">
+          <article class="edu-card contribuicao-card reveal">
+            <h4>Análise de Grafos e Redes Usando Álgebra Linear na Engenharia de Software</h4>
+            <a href="analise-de-grafos-e-redes.pdf" target="_blank" rel="noopener noreferrer" aria-label="Ler Análise de Grafos e Redes em PDF (nova aba)">Ler pesquisa (PDF)</a>
+          </article>
+          <article class="edu-card contribuicao-card reveal">
+            <h4>Avaliação Automatizada De Acessibilidade Visual No Sistema De Gestão De Extensão Da Universidade Federal Do Ceará</h4>
+            <a href="avaliacao-automatizada-de-acessibilidade-visual.pdf" target="_blank" rel="noopener noreferrer" aria-label="Ler Avaliação Automatizada de Acessibilidade Visual em PDF (nova aba)">Ler TCC (PDF)</a>
+          </article>
+        </div>
+      </section>
+
       <div class="lang-row reveal">
         <div class="lang-item">
           <span class="lang-name">Português</span>
@@ -237,27 +281,31 @@
       <p class="section-eyebrow reveal">Contato</p>
       <h2 class="section-title reveal">Vamos construir algo juntos?</h2>
       <p class="section-lead reveal">
-        Estou aberta a novas oportunidades e projetos. Me chama por qualquer um dos canais abaixo.
+        Entre em contato ou acompanhe meus projetos no GitHub.
       </p>
 
       <div class="contact-links reveal">
         <a href="mailto:evelyn.d3v@gmail.com" class="contact-card">
-          <span class="contact-label">E-mail</span>
+          <span class="contact-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg> E-mail</span>
           <span class="contact-value">evelyn.d3v@gmail.com</span>
         </a>
-        <a href="https://linkedin.com/in/evelyn-sena-1916311b8" target="_blank" rel="noopener noreferrer" class="contact-card">
-          <span class="contact-label">LinkedIn</span>
-          <span class="contact-value">evelyn-sena</span>
-        </a>
         <a href="https://github.com/evelynd3v" target="_blank" rel="noopener noreferrer" class="contact-card">
-          <span class="contact-label">GitHub</span>
+          <span class="contact-label"><svg viewBox="0 0 24 24"  aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg> GitHub</span>
           <span class="contact-value">evelynd3v</span>
+        </a>
+        <a href="https://linkedin.com/in/evelyn-sena-1916311b8" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <span class="contact-label"><svg viewBox="0 0 24 24"  aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.5 8.5a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5ZM5 10h3v9H5zm5 0h3v1.25A3.4 3.4 0 0 1 16 9.8c2.2 0 3 1.34 3 3.5V19h-3v-5c0-1.1-.4-1.7-1.35-1.7-1 0-1.65.7-1.65 1.8V19h-3z"/></svg> LinkedIn</span>
+          <span class="contact-value">evelyn-sena</span>
         </a>
       </div>
     </div>
   </section>
 
 </main>
+
+<a href="https://wa.me/5585998388141" class="whatsapp-float" aria-label="Abrir conversa no WhatsApp" target="_blank" rel="noopener noreferrer">
+  <svg viewBox="0 0 24 24"  aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4.1 17.8 3 22l4.4-1.1a9.5 9.5 0 1 0-3.3-3.1Z"/><path fill="currentColor" d="M8.1 7.1c.2-.3.4-.4.7-.4h.5c.2 0 .4.1.5.4l1 2.2c.1.2.1.4-.1.6l-.7.8c-.1.2-.1.3 0 .5a8 8 0 0 0 3.2 2.8c.2.1.4.1.5-.1l.8-1c.2-.2.3-.2.6-.1l2.1 1c.3.1.4.2.4.4 0 .4-.2 1.2-.6 1.6-.5.5-1.3.8-2.1.6-1.3-.2-2.8-.9-4.2-2.1-1.7-1.5-3.3-3.5-3.3-5.1 0-.9.3-1.6.7-2.1Z"/></svg>
+</a>
 
 <footer class="footer">
   <p>&copy; <span id="year"></span> Evelyn Sena. Todos os direitos reservados.</p>
