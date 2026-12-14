@@ -63,3 +63,32 @@ if (reduceMotion) {
 
   revealEls.forEach((el) => observer.observe(el));
 }
+
+const avatarHero = document.getElementById('avatarHero');
+const avatarMini = document.getElementById('avatarMini');
+const avatarMessage = document.getElementById('avatarMessage');
+let greetingTimer;
+
+function showAvatarMessage(message) {
+  avatarMessage.textContent = message;
+  avatarMessage.hidden = false;
+  avatarMini.setAttribute('aria-expanded', 'true');
+}
+
+avatarHero.addEventListener('click', () => {
+  showAvatarMessage('Oi! Eu sou a mini Evelyn. Explore meus projetos e minha trajetória!');
+  if (reduceMotion) return;
+  clearTimeout(greetingTimer);
+  avatarHero.classList.remove('is-greeting');
+  requestAnimationFrame(() => avatarHero.classList.add('is-greeting'));
+  greetingTimer = setTimeout(() => avatarHero.classList.remove('is-greeting'), 560);
+});
+
+avatarMini.addEventListener('click', () => {
+  if (!avatarMessage.hidden) {
+    avatarMessage.hidden = true;
+    avatarMini.setAttribute('aria-expanded', 'false');
+    return;
+  }
+  showAvatarMessage('Oi! Sou a Evelyn. Quer conhecer meu trabalho? Dá uma olhada nos projetos e nas pesquisas!');
+});
