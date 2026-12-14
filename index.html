@@ -12,6 +12,7 @@
   }
 </script>
 <title>Evelyn Sena · Desenvolvedora Full Stack Pleno</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <meta name="description" content="Evelyn Sena, engenheira de software e desenvolvedora Full Stack Pleno em Fortaleza. React, Next.js, TypeScript, React Native e Node.js.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,10 +24,11 @@
 <div class="noise-overlay" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
-  <a href="#top" class="nav-mark">ES<span class="nav-mark-dot">.</span></a>
+  <a href="#top" class="nav-mark">evelyn<span class="nav-mark-dot">.dev</span></a>
   <nav class="nav-links" id="navLinks">
     <a href="#sobre">Sobre</a>
     <a href="#experiencia">Experiência</a>
+    <a href="#projetos">Projetos</a>
     <a href="#habilidades">Habilidades</a>
     <a href="#formacao">Formação</a>
     <a href="#contato" class="nav-cta">Contato</a>
@@ -53,14 +55,15 @@
       <div class="hero-text">
         <p class="eyebrow reveal">Engenheira de Software · Desenvolvedora Full Stack Pleno</p>
         <h1 class="hero-title reveal">
-          <span class="tag">&lt;</span>Evelyn Sena<span class="tag">/&gt;</span>
+          Olá, eu sou<br><span class="hero-name">Evelyn Sena.</span>
         </h1>
         <p class="hero-sub reveal">
           Desenvolvo aplicações web e mobile com React, Next.js, TypeScript e React Native,
           da definição dos requisitos à manutenção em produção.
         </p>
         <div class="hero-actions reveal">
-          <a href="#experiencia" class="btn btn-primary">Ver experiência</a>
+          <a href="#projetos" class="btn btn-primary">Conhecer meus projetos <span aria-hidden="true">↗</span></a>
+          <a href="#contato" class="btn btn-ghost">Fale comigo</a>
         </div>
         <p class="hero-location reveal">
           <span class="dot-live" aria-hidden="true"></span>
@@ -69,14 +72,19 @@
       </div>
 
       <div class="hero-visual reveal">
-        <section class="hero-stack" aria-labelledby="hero-stack-title">
-          <h2 id="hero-stack-title">Tecnologias que uso atualmente</h2>
-          <ul class="tag-list">
-            <li class="tag-pill">JavaScript</li>
-            <li class="tag-pill">TypeScript</li>
-            <li class="tag-pill">Python</li>
-          </ul>
-        </section>
+        <figure class="avatar-stage">
+          <div class="avatar-orbit" aria-hidden="true"></div>
+          <button class="avatar-hero-button" type="button" id="avatarHero" aria-label="Cumprimentar a Evelyn em ilustração">
+            <img src="avatar-evelyn.png" width="640" height="640" alt="Evelyn em ilustração, de cabelos escuros ondulados, acenando">
+          </button>
+          <figcaption class="hero-stack" aria-label="Tecnologias que uso atualmente">
+            <ul class="tag-list">
+              <li class="tag-pill"><span class="tech-mark tech-js">JS</span>JavaScript</li>
+              <li class="tag-pill"><span class="tech-mark tech-ts">TS</span>TypeScript</li>
+              <li class="tag-pill"><span class="tech-mark tech-py">Py</span>Python</li>
+            </ul>
+          </figcaption>
+        </figure>
         <div class="hero-stack-glow" aria-hidden="true"></div>
       </div>
     </div>
@@ -166,6 +174,38 @@
           </div>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos" class="section">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">Projetos</p>
+      <h2 class="section-title reveal">Do código à prática</h2>
+      <div class="project-grid">
+        <article class="project-card reveal">
+          <div class="project-top"><span class="project-kind">Desenvolvimento web</span><span class="project-symbol" aria-hidden="true">&lt;/&gt;</span></div>
+          <h3>Detector de spam por e-mail</h3>
+          <p>Classificador demonstrativo em português que utiliza Naive Bayes para identificar mensagens potencialmente indesejadas no navegador.</p>
+          <ul class="tag-list"><li class="tag-pill">JavaScript</li><li class="tag-pill">Machine Learning</li></ul>
+          <a href="https://github.com/evelynd3v/detector-spam-email" target="_blank" rel="noopener noreferrer">Ver código <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-top"><span class="project-kind">Backend e automação</span><span class="project-symbol" aria-hidden="true">{ }</span></div>
+          <h3>Agendamento de consultas</h3>
+          <p>Sistema automatizado de comunicação de agendamentos de atendimento psicológico aos alunos do campus da UFC.</p>
+          <ul class="tag-list"><li class="tag-pill">Python</li><li class="tag-pill">FastAPI</li></ul>
+          <a href="#experiencia">Ver experiência <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-top"><span class="project-kind">Pesquisa aplicada</span><span class="project-symbol" aria-hidden="true">◎</span></div>
+          <h3>Acessibilidade visual automatizada</h3>
+          <p>Pesquisa de graduação sobre a avaliação automatizada de acessibilidade visual no Sistema de Gestão de Extensão da UFC.</p>
+          <ul class="tag-list"><li class="tag-pill">Acessibilidade</li><li class="tag-pill">Pesquisa</li></ul>
+          <a href="#contribuicoes-titulo">Ver pesquisa <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <a href="https://github.com/evelynd3v?tab=repositories" class="btn btn-ghost projects-more" target="_blank" rel="noopener noreferrer">Mais projetos no GitHub ↗</a>
     </div>
   </section>
 
@@ -302,6 +342,13 @@
   </section>
 
 </main>
+
+<div class="mini-avatar" id="miniAvatar">
+  <p class="mini-avatar-message" id="avatarMessage" role="status" hidden></p>
+  <button type="button" id="avatarMini" aria-label="Conversar com a Evelyn em ilustração" aria-expanded="false" aria-controls="avatarMessage">
+    <img src="avatar-evelyn.png" alt="" width="90" height="90">
+  </button>
+</div>
 
 <a href="https://wa.me/5585998388141" class="whatsapp-float" aria-label="Abrir conversa no WhatsApp" target="_blank" rel="noopener noreferrer">
   <svg viewBox="0 0 24 24"  aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4.1 17.8 3 22l4.4-1.1a9.5 9.5 0 1 0-3.3-3.1Z"/><path fill="currentColor" d="M8.1 7.1c.2-.3.4-.4.7-.4h.5c.2 0 .4.1.5.4l1 2.2c.1.2.1.4-.1.6l-.7.8c-.1.2-.1.3 0 .5a8 8 0 0 0 3.2 2.8c.2.1.4.1.5-.1l.8-1c.2-.2.3-.2.6-.1l2.1 1c.3.1.4.2.4.4 0 .4-.2 1.2-.6 1.6-.5.5-1.3.8-2.1.6-1.3-.2-2.8-.9-4.2-2.1-1.7-1.5-3.3-3.5-3.3-5.1 0-.9.3-1.6.7-2.1Z"/></svg>
